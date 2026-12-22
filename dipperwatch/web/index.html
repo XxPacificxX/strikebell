@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dipperwatch</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main>
+  <header><div class="brand"><picture><source srcset="/mark-on-dark.svg" media="(prefers-color-scheme: dark)"><img src="/mark.svg" alt=""></picture><h1>Dipperwatch</h1></div><button id="check">Check now</button></header>
+  <form id="add">
+    <select name="kind" aria-label="What to watch"><option value="stock">Stock</option><option value="crypto">Crypto</option><option value="product">Product</option></select>
+    <input name="query" required autocomplete="off" aria-label="Symbol or link">
+    <button class="primary">Watch</button>
+  </form>
+  <div class="msg" id="msg" role="status"></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="card" id="list"></div>
+  <section class="log" id="log" hidden><h2>Recent alerts</h2><ul class="card" id="events"></ul></section>
+</main>
+<dialog id="detail" aria-labelledby="d-name">
+  <div class="top"><div><h2 id="d-name"></h2><div class="sub" id="d-sub"></div></div><button class="quiet" id="close" autofocus>Close</button></div>
+  <div class="big" id="d-price"></div><div id="d-change"></div>
+  <div class="tabs spaced" id="ranges"></div>
+  <div class="chart" id="chart"></div>
+  <details><summary>Show as table</summary><div class="scroll"><table><tbody id="table"></tbody></table></div></details>
+  <div class="section"><h2>Alerts</h2><div id="alerts"></div>
+    <form id="alert"><select name="type" aria-label="Alert type"></select><input name="target" inputmode="decimal" placeholder="Target price" aria-label="Target price"><button class="primary">Add alert</button></form>
+    <div class="msg" id="a-msg" role="status"></div></div>
+  <div class="section"><button id="remove">Stop watching</button></div>
+</dialog>
+<script src="/app.js"></script>
+</body>
+</html>

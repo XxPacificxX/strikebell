@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dipperwatch: know when the price dips</title>
+<meta name="description" content="A free, open source watcher for stocks, crypto and product prices. It runs on your own PC and tells you when a price hits your target.">
+<meta property="og:title" content="Dipperwatch">
+<meta property="og:description" content="Know when the price dips. A free price and restock watcher that runs on your own PC.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://xxpacificxx.github.io/dipperwatch/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sky">
+  <header class="wrap">
+    <a class="logo" href="./"><picture><source srcset="img/logo-on-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/logo.svg" alt="Dipperwatch" width="209" height="38"></picture></a>
+    <nav aria-label="Main"><a href="#watches">What it watches</a><a href="#code">The code</a><a href="https://github.com/XxPacificxX/dipperwatch">GitHub</a></nav>
+  </header>
+  <div class="wrap hero">
+    <h1>Know when the price dips.</h1>
+    <p class="lead">Dipperwatch keeps an eye on stocks, crypto and shop pages from your own PC. Set a price, and it tells you when it gets there.</p>
+    <p class="actions"><a class="button" href="#install">Install it</a><a href="https://github.com/XxPacificxX/dipperwatch">See the code on GitHub</a></p>
+  </div>
+  <div class="bank">
+    <svg class="surface" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+      <path class="water" d="M0 74 90 88 170 62 260 96 350 78 450 108 540 92 640 124 720 110 800 146 868 138 940 196 1086 196 1140 142 1200 158 1270 104 1340 116 1440 62V240H0Z"/>
+      <path class="line" d="M0 74 90 88 170 62 260 96 350 78 450 108 540 92 640 124 720 110 800 146 868 138 940 196 1086 196 1140 142 1200 158 1270 104 1340 116 1440 62"/>
+    </svg>
+    <picture class="bird"><source srcset="img/mark-on-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/mark.svg" alt="" width="184" height="184"></picture>
+    <p class="toast">Canvas rolltop backpack is down to $84.00</p>
+  </div>
+</div>
+<main id="main">
+  <section class="river">
+    <figure class="wrap">
+      <img src="img/dashboard.png" width="2000" height="1528" alt="The dashboard: a list of products, coins and stocks, each with its price, change and a small chart, and a log of recent alerts">
+      <figcaption>Everything you watch, on one page. The products shown are sample data.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap" id="watches">
+    <h2>Three kinds of price, one list</h2>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col"></th><th scope="col">You add</th><th scope="col">Price comes from</th><th scope="col">Checked every</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Stocks</th><td data-label="You add">A ticker, like AAPL</td><td data-label="Price comes from">Yahoo Finance</td><td data-label="Checked every">5 minutes</td></tr>
+        <tr><th scope="row">Crypto</th><td data-label="You add">A symbol, like BTC</td><td data-label="Price comes from">Coinbase, then Yahoo Finance</td><td data-label="Checked every">5 minutes</td></tr>
+        <tr><th scope="row">Products</th><td data-label="You add">A link to the page</td><td data-label="Price comes from">The shop’s own page</td><td data-label="Checked every">30 minutes</td></tr>
+      </tbody>
+    </table></div>
+    <p>Stocks and crypto start with three months of history. A product’s chart begins the day you add it.</p>
+  </section>
+
+  <section class="wrap split">
+    <div>
+      <h2>It tells you once</h2>
+      <p>Ask to hear when a price drops to a target, rises to one, or when a sold-out product comes back.</p>
+      <p>A price that hovers around your target won’t set off a stream of messages. The alert resets only after the price has clearly moved away.</p>
+      <p>Alerts show up in the dashboard, and as notifications on Windows.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 480 270" role="img" aria-label="Illustration: a price falls to the target and sends an alert, hovers there without repeating it, climbs away, then falls again and sends a second alert">
+        <path class="target" d="M0 160H480"/><text x="0" y="184">Your target</text>
+        <path class="line" d="M0 52 40 70 76 60 118 112 150 160 176 176 200 152 226 170 250 151 276 168 306 96 338 60 366 78 398 118 422 160 450 198 480 188"/>
+        <circle cx="150" cy="160" r="8"/><circle cx="422" cy="160" r="8"/>
+        <text class="strong" x="162" y="128" text-anchor="middle">Alert</text><text class="strong" x="440" y="128" text-anchor="middle">Alert</text>
+        <text x="228" y="216" text-anchor="middle">Hovering, no repeat</text>
+      </svg>
+      <figcaption>Illustration, not real prices.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap split even">
+    <div>
+      <h2>Your list stays yours</h2>
+      <p>There’s no account and no tracking. Your list and its price history live in one file on your PC.</p>
+      <p>Dipperwatch contacts Yahoo Finance, Coinbase and the product pages you add. Nobody else.</p>
+    </div>
+    <div>
+      <h2>What it can’t do</h2>
+      <ul>
+        <li>Read every shop. Some hide their prices or refuse automated checks, and Amazon was one of them when we tried.</li>
+        <li>Watch while your PC is asleep or the program is closed.</li>
+        <li>Guarantee a quote. Prices can be late or wrong, so don’t use it for time-sensitive trades.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="install"><div class="wrap">
+    <h2>Install it</h2>
+    <ol>
+      <li><strong>Get Python 3.11 or newer</strong> from <a href="https://www.python.org/downloads/">python.org</a>. Nothing else is needed.</li>
+      <li><strong>Download Dipperwatch</strong> as a <a href="https://github.com/XxPacificxX/dipperwatch/archive/refs/heads/main.zip">ZIP file</a> and unpack it.</li>
+      <li><strong>Start it.</strong> On Windows, double-click <code>start.bat</code>. On macOS or Linux, open a terminal in the folder and run <code>python3 -m dipperwatch</code>.</li>
+    </ol>
+    <p>The dashboard opens in your browser. Keep the program running while you want prices checked.</p>
+  </div></section>
+
+  <section class="wrap" id="code">
+    <h2>Small enough to read</h2>
+    <p>One Python process, one database file and no other packages.</p>
+    <dl>
+      <div><dt><a href="https://github.com/XxPacificxX/dipperwatch/tree/main/dipperwatch/sources">sources/</a></dt><dd>Fetches a price from Yahoo Finance, Coinbase or a shop page.</dd></div>
+      <div><dt><a href="https://github.com/XxPacificxX/dipperwatch/blob/main/dipperwatch/watcher.py">watcher.py</a></dt><dd>Decides what is due, fetches it and stores the result.</dd></div>
+      <div><dt><a href="https://github.com/XxPacificxX/dipperwatch/blob/main/dipperwatch/alerts.py">alerts.py</a></dt><dd>Decides when an alert fires, and when it resets.</dd></div>
+      <div><dt><a href="https://github.com/XxPacificxX/dipperwatch/blob/main/dipperwatch/server.py">server.py</a></dt><dd>Serves the dashboard, to your PC only.</dd></div>
+    </dl>
+    <p><a href="https://github.com/XxPacificxX/dipperwatch/blob/main/ARCHITECTURE.md">Read the full architecture</a></p>
+  </section>
+</main>
+<footer><div class="wrap">
+  <p>A dipper is a small river bird that bobs on its stone and dives when it sees something good.</p>
+  <p><a href="https://github.com/XxPacificxX/dipperwatch">GitHub</a> <a href="https://github.com/XxPacificxX/dipperwatch/blob/main/brand/README.md">Brand guide</a> <a href="https://github.com/XxPacificxX/dipperwatch/blob/main/LICENSE">MIT license</a></p>
+  <p class="small">Not affiliated with Yahoo, Coinbase or any shop. Nothing here is financial advice.</p>
+</div></footer>
+</body>
+</html>
