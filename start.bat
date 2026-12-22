@@ -1,5 +1,5 @@
 @echo off
-title Dipperwatch
+title Strikebell
 cd /d "%~dp0"
-py -m dipperwatch
+py -m strikebell
 pause

@@ -1,4 +1,4 @@
-"""Run with: python -m dipperwatch"""
+"""Run with: python -m strikebell"""
 import argparse
 import sys
 import threading
@@ -10,7 +10,7 @@ from .watcher import watch_forever
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="dipperwatch", description="Watch stock, crypto and product prices.")
+    parser = argparse.ArgumentParser(prog="strikebell", description="Watch stock, crypto and product prices.")
     parser.add_argument("--no-browser", action="store_true", help="do not open the dashboard on start")
     parser.add_argument("--version", action="version", version=__version__)
     args = parser.parse_args()
@@ -19,11 +19,11 @@ def main():
     try:
         server = Server(("127.0.0.1", config.PORT), Handler)
     except OSError:
-        print(f"Port {config.PORT} is in use. Dipperwatch may already be running at {url}")
+        print(f"Port {config.PORT} is in use. Strikebell may already be running at {url}")
         return 1
     storage.init()
     threading.Thread(target=watch_forever, daemon=True).start()
-    print(f"Dipperwatch is running at {url} (close this window to stop)", flush=True)
+    print(f"Strikebell is running at {url} (close this window to stop)", flush=True)
     if not args.no_browser:
         webbrowser.open(url)
     try:

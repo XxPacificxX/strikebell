@@ -1,15 +1,15 @@
-/* Colours come from brand/README.md: slate, river, rust, stone. */
+/* Colours come from brand/README.md: navy, brass, paper, haze, night. */
 :root { color-scheme: light dark;
-  --page: light-dark(#eef3f4, #0b171c); --card: light-dark(#fff, #13242b);
-  --ink: light-dark(#1d2b33, #edf4f5); --muted: light-dark(#56676f, #9bb0b7);
-  --line: light-dark(#dde6e8, #22363e); --axis: light-dark(#b4c4c8, #3b525b);
-  --series: light-dark(#0f7285, #5bbccd); --good: light-dark(#006c10, #53c556);
-  --bad: light-dark(#b52b2c, #f08080); --button: #0f5563; }
+  --page: light-dark(#f3f4fb, #0d1130); --card: light-dark(#fff, #171c44);
+  --ink: light-dark(#1b2470, #f3f4fb); --muted: light-dark(#555b80, #a5abd0);
+  --line: light-dark(#e0e3f4, #2a3063); --axis: light-dark(#b9bfdf, #454c86);
+  --series: light-dark(#2f3fc0, #97a3ff); --good: light-dark(#006c10, #53c556);
+  --bad: light-dark(#b52b2c, #f08080); --button: light-dark(#1b2470, #3c4bc8); }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
 main { max-width: 960px; margin: 0 auto; padding: 28px 16px 60px; }
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-h1 { font-size: 24px; margin: 0; } h2 { font-size: 16px; margin: 0; }
+h1, h2, .big, .price { font-family: Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif; } h1 { font-size: 26px; margin: 0; } h2 { font-size: 16px; margin: 0; }
 button, input, select { font: inherit; color: inherit; border: 1px solid var(--axis); border-radius: 7px; background: var(--card); padding: 8px 12px; min-width: 0; }
 button { cursor: pointer; } button:hover { border-color: var(--muted); } button:disabled { opacity: .55; cursor: wait; }
 button.primary { background: var(--button); border-color: var(--button); color: #fff; }

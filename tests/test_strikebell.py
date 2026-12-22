@@ -3,11 +3,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-os.environ["DIPPERWATCH_NO_TOAST"] = "1"
+os.environ["STRIKEBELL_NO_TOAST"] = "1"
 _tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
-os.environ["DIPPERWATCH_DB"] = str(Path(_tmp.name) / "test.db")
-from dipperwatch import actions, sources, storage, watcher
-from dipperwatch.sources import Quote
+os.environ["STRIKEBELL_DB"] = str(Path(_tmp.name) / "test.db")
+from strikebell import actions, sources, storage, watcher
+from strikebell.sources import Quote
 
 
 class Parsing(unittest.TestCase):

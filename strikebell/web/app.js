@@ -16,7 +16,7 @@ const when = t => new Date(t * 1000).toLocaleString(undefined, { month: "short",
 async function api(path, body) {
   let r;
   try { r = await fetch("/api/" + path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {}); }
-  catch { throw new Error("Dipperwatch is not running. Start it again, then reload this page."); }
+  catch { throw new Error("Strikebell is not running. Start it again, then reload this page."); }
   const out = await r.json();
   if (!r.ok) throw new Error(out.error);
   return out;
@@ -105,7 +105,7 @@ function niceTicks(lo, hi) {
 function drawChart() {
   const box = $("chart"), item = data.items.find(i => i.id === openId); if (!item) return;
   $("table").replaceChildren(...points.slice().reverse().map(p => { const r = el("tr"); r.append(el("td", "", when(p[0])), el("td", "num", money(p[1], item.currency))); return r; }));
-  if (points.length < 2) return box.replaceChildren(el("div", "empty", "The chart starts after a couple of checks. Leave Dipperwatch running."));
+  if (points.length < 2) return box.replaceChildren(el("div", "empty", "The chart starts after a couple of checks. Leave Strikebell running."));
   const W = box.clientWidth, H = 230, v = points.map(p => p[1]); let lo = Math.min(...v), hi = Math.max(...v);
   const pad = (hi - lo) * .08 || hi * .02; lo -= pad; hi += pad;
   const ticks = niceTicks(lo, hi), L = 12 + Math.max(...ticks.map(t => money(t, item.currency).length)) * 7;

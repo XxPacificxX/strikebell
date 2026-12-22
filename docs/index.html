@@ -3,39 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dipperwatch: know when the price dips</title>
-<meta name="description" content="A free, open source watcher for stocks, crypto and product prices. It runs on your own PC and tells you when a price hits your target.">
-<meta property="og:title" content="Dipperwatch">
-<meta property="og:description" content="Know when the price dips. A free price and restock watcher that runs on your own PC.">
+<title>Strikebell: it rings when your price is hit</title>
+<meta name="description" content="A free, open source watcher for stocks, crypto and product prices. It runs on your own PC, never tracks you, and tells you when a price hits your target.">
+<meta property="og:title" content="Strikebell">
+<meta property="og:description" content="It rings when your price is hit. A free price and restock watcher that runs on your own PC.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://xxpacificxx.github.io/dipperwatch/img/social.png">
+<meta property="og:image" content="https://xxpacificxx.github.io/strikebell/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="sky">
+<div class="hero">
   <header class="wrap">
-    <a class="logo" href="./"><picture><source srcset="img/logo-on-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/logo.svg" alt="Dipperwatch" width="209" height="38"></picture></a>
-    <nav aria-label="Main"><a href="#watches">What it watches</a><a href="#code">The code</a><a href="https://github.com/XxPacificxX/dipperwatch">GitHub</a></nav>
+    <a class="logo" href="./"><picture><source srcset="img/logo-on-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/logo.svg" alt="Strikebell" width="190" height="46"></picture></a>
+    <nav aria-label="Main"><a href="#watches">What it watches</a><a href="#privacy">Privacy</a><a href="#code">The code</a><a href="https://github.com/XxPacificxX/strikebell">GitHub</a></nav>
   </header>
-  <div class="wrap hero">
-    <h1>Know when the price dips.</h1>
-    <p class="lead">Dipperwatch keeps an eye on stocks, crypto and shop pages from your own PC. Set a price, and it tells you when it gets there.</p>
-    <p class="actions"><a class="button" href="#install">Install it</a><a href="https://github.com/XxPacificxX/dipperwatch">See the code on GitHub</a></p>
+  <div class="wrap pitch">
+    <h1>It rings when your price is hit.</h1>
+    <p class="lead">Strikebell watches stocks, crypto and shop pages from your own PC. Pick a price, and it tells you when it gets there. Free, open source, and it never tracks you.</p>
+    <p class="actions"><a class="button" href="#install">Install it</a><a href="https://github.com/XxPacificxX/strikebell">See the code on GitHub</a></p>
   </div>
-  <div class="bank">
-    <svg class="surface" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
-      <path class="water" d="M0 74 90 88 170 62 260 96 350 78 450 108 540 92 640 124 720 110 800 146 868 138 940 196 1086 196 1140 142 1200 158 1270 104 1340 116 1440 62V240H0Z"/>
-      <path class="line" d="M0 74 90 88 170 62 260 96 350 78 450 108 540 92 640 124 720 110 800 146 868 138 940 196 1086 196 1140 142 1200 158 1270 104 1340 116 1440 62"/>
-    </svg>
-    <picture class="bird"><source srcset="img/mark-on-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/mark.svg" alt="" width="184" height="184"></picture>
-    <p class="toast">Canvas rolltop backpack is down to $84.00</p>
-  </div>
+  <!-- One price line crosses the page. Where it meets the bell, it becomes the cut in the logo. -->
+  <svg class="scene" viewBox="0 0 1440 470" aria-hidden="true">
+    <defs>
+      <path id="bell" d="M32 9C20 9 15 18 15 28 15 40 11 43.5 7.5 47.5 6.5 49 7.3 51 9.2 51H54.8C56.7 51 57.5 49 56.5 47.5 53 43.5 49 40 49 28 49 18 44 9 32 9Z"/>
+      <path id="price" d="M-2000 372H-60L70 336 190 380 330 344 470 392 610 350 730 374 846 352L931.2 173.6H1020.8L1078.4 256.8H1136L1264 135.2 1330 72 1400 128 1520 40H3600"/>
+      <mask id="inside" maskUnits="userSpaceOnUse" x="-2000" y="-100" width="5600" height="700"><path fill="#fff" d="M-2000-100H3600V600H-2000Z"/><use href="#price" fill="none" stroke="#000" stroke-width="27" stroke-linejoin="round"/></mask>
+      <mask id="outside" maskUnits="userSpaceOnUse" x="-2000" y="-100" width="5600" height="700"><path fill="#fff" d="M-2000-100H3600V600H-2000Z"/><use href="#bell" transform="translate(880 20) scale(6.4)" fill="#000"/></mask>
+    </defs>
+    <circle class="clapper" cx="1142.4" cy="362.4" r="41.6"/>
+    <g mask="url(#inside)"><g class="metal" transform="translate(880 20) scale(6.4)"><circle cx="32" cy="8" r="4.5"/><use href="#bell"/></g></g>
+    <g mask="url(#outside)"><use class="price" href="#price"/></g>
+  </svg>
 </div>
 <main id="main">
-  <section class="river">
+  <section class="deep">
     <figure class="wrap">
       <img src="img/dashboard.png" width="2000" height="1528" alt="The dashboard: a list of products, coins and stocks, each with its price, change and a small chart, and a log of recent alerts">
       <figcaption>Everything you watch, on one page. The products shown are sample data.</figcaption>
@@ -74,28 +78,42 @@
     </figure>
   </section>
 
-  <section class="wrap split even">
+  <section class="wrap split" id="privacy">
     <div>
-      <h2>Your list stays yours</h2>
-      <p>There’s no account and no tracking. Your list and its price history live in one file on your PC.</p>
-      <p>Dipperwatch contacts Yahoo Finance, Coinbase and the product pages you add. Nobody else.</p>
+      <h2>We don’t collect your data, so there’s nothing to sell</h2>
+      <p>No account, no analytics, no ads. Your list and its price history stay in one file on your PC.</p>
+      <p>The code is open source, so you don’t have to take our word for it.</p>
+      <p><a href="https://github.com/XxPacificxX/strikebell/blob/main/PRIVACY.md">Read the privacy policy</a></p>
     </div>
     <div>
-      <h2>What it can’t do</h2>
-      <ul>
-        <li>Read every shop. Some hide their prices or refuse automated checks, and Amazon was one of them when we tried.</li>
-        <li>Watch while your PC is asleep or the program is closed.</li>
-        <li>Guarantee a quote. Prices can be late or wrong, so don’t use it for time-sensitive trades.</li>
-      </ul>
+      <table class="sees">
+        <caption>Who sees what when prices are checked</caption>
+        <tbody>
+          <tr><th scope="row">Us</th><td>Nothing</td></tr>
+          <tr><th scope="row">Yahoo Finance</th><td>The stock symbols, and any coins Coinbase doesn’t list</td></tr>
+          <tr><th scope="row">Coinbase</th><td>The coin symbols</td></tr>
+          <tr><th scope="row">Each shop</th><td>A visit to its own product page</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Like any site you visit, they also see your IP address. They never see your targets or the rest of your list.</p>
     </div>
+  </section>
+
+  <section class="wrap limits">
+    <h2>What it can’t do</h2>
+    <ul>
+      <li>Read every shop. Some hide their prices or refuse automated checks, and Amazon was one of them when we tried.</li>
+      <li>Watch while your PC is asleep or the program is closed.</li>
+      <li>Guarantee a quote. Prices can be late or wrong, so don’t use it for time-sensitive trades.</li>
+    </ul>
   </section>
 
   <section class="band" id="install"><div class="wrap">
     <h2>Install it</h2>
     <ol>
       <li><strong>Get Python 3.11 or newer</strong> from <a href="https://www.python.org/downloads/">python.org</a>. Nothing else is needed.</li>
-      <li><strong>Download Dipperwatch</strong> as a <a href="https://github.com/XxPacificxX/dipperwatch/archive/refs/heads/main.zip">ZIP file</a> and unpack it.</li>
-      <li><strong>Start it.</strong> On Windows, double-click <code>start.bat</code>. On macOS or Linux, open a terminal in the folder and run <code>python3 -m dipperwatch</code>.</li>
+      <li><strong>Download Strikebell</strong> as a <a href="https://github.com/XxPacificxX/strikebell/archive/refs/heads/main.zip">ZIP file</a> and unpack it.</li>
+      <li><strong>Start it.</strong> On Windows, double-click <code>start.bat</code>. On macOS or Linux, open a terminal in the folder and run <code>python3 -m strikebell</code>.</li>
     </ol>
     <p>The dashboard opens in your browser. Keep the program running while you want prices checked.</p>
   </div></section>
@@ -104,17 +122,17 @@
     <h2>Small enough to read</h2>
     <p>One Python process, one database file and no other packages.</p>
     <dl>
-      <div><dt><a href="https://github.com/XxPacificxX/dipperwatch/tree/main/dipperwatch/sources">sources/</a></dt><dd>Fetches a price from Yahoo Finance, Coinbase or a shop page.</dd></div>
-      <div><dt><a href="https://github.com/XxPacificxX/dipperwatch/blob/main/dipperwatch/watcher.py">watcher.py</a></dt><dd>Decides what is due, fetches it and stores the result.</dd></div>
-      <div><dt><a href="https://github.com/XxPacificxX/dipperwatch/blob/main/dipperwatch/alerts.py">alerts.py</a></dt><dd>Decides when an alert fires, and when it resets.</dd></div>
-      <div><dt><a href="https://github.com/XxPacificxX/dipperwatch/blob/main/dipperwatch/server.py">server.py</a></dt><dd>Serves the dashboard, to your PC only.</dd></div>
+      <div><dt><a href="https://github.com/XxPacificxX/strikebell/tree/main/strikebell/sources">sources/</a></dt><dd>Fetches a price from Yahoo Finance, Coinbase or a shop page.</dd></div>
+      <div><dt><a href="https://github.com/XxPacificxX/strikebell/blob/main/strikebell/watcher.py">watcher.py</a></dt><dd>Decides what is due, fetches it and stores the result.</dd></div>
+      <div><dt><a href="https://github.com/XxPacificxX/strikebell/blob/main/strikebell/alerts.py">alerts.py</a></dt><dd>Decides when an alert fires, and when it resets.</dd></div>
+      <div><dt><a href="https://github.com/XxPacificxX/strikebell/blob/main/strikebell/server.py">server.py</a></dt><dd>Serves the dashboard, to your PC only.</dd></div>
     </dl>
-    <p><a href="https://github.com/XxPacificxX/dipperwatch/blob/main/ARCHITECTURE.md">Read the full architecture</a></p>
+    <p><a href="https://github.com/XxPacificxX/strikebell/blob/main/ARCHITECTURE.md">Read the full architecture</a></p>
   </section>
 </main>
 <footer><div class="wrap">
-  <p>A dipper is a small river bird that bobs on its stone and dives when it sees something good.</p>
-  <p><a href="https://github.com/XxPacificxX/dipperwatch">GitHub</a> <a href="https://github.com/XxPacificxX/dipperwatch/blob/main/brand/README.md">Brand guide</a> <a href="https://github.com/XxPacificxX/dipperwatch/blob/main/LICENSE">MIT license</a></p>
+  <p>The strike is the moment a price meets your target. That’s when the bell rings.</p>
+  <p><a href="https://github.com/XxPacificxX/strikebell">GitHub</a> <a href="https://github.com/XxPacificxX/strikebell/blob/main/PRIVACY.md">Privacy</a> <a href="https://github.com/XxPacificxX/strikebell/blob/main/brand/README.md">Brand guide</a> <a href="https://github.com/XxPacificxX/strikebell/blob/main/LICENSE">MIT license</a></p>
   <p class="small">Not affiliated with Yahoo, Coinbase or any shop. Nothing here is financial advice.</p>
 </div></footer>
 </body>

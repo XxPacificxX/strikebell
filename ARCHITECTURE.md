@@ -1,6 +1,6 @@
 # Architecture
 
-Dipperwatch is one Python process. It checks prices in the background, stores them in SQLite, and serves a dashboard to your browser. It uses only the Python standard library, and the dashboard is plain HTML, CSS and JavaScript with no build step.
+Strikebell is one Python process. It checks prices in the background, stores them in SQLite, and serves a dashboard to your browser. It uses only the Python standard library, and the dashboard is plain HTML, CSS and JavaScript with no build step.
 
 ```mermaid
 flowchart LR
@@ -136,6 +136,10 @@ The dashboard has no password, so it must stay unreachable from anywhere else.
 - A content security policy allows scripts from the app only, and page text is inserted as text, never as HTML.
 - Notification text reaches PowerShell as an environment variable, never as part of the script.
 
+## Privacy
+
+The app must never send data anywhere except to the price sources. All outside requests go through `fetch` in `sources/base.py`, and `tests/test_privacy.py` fails if a new address or another network path appears. [PRIVACY.md](PRIVACY.md) is the promise made to users.
+
 ## Decisions and their costs
 
 | Decision | Why | Cost |
@@ -151,4 +155,5 @@ The dashboard has no password, so it must stay unreachable from anywhere else.
 2. Register it in `get_quote`, `get_history` and `normalize` in `sources/__init__.py`.
 3. Add its check interval to `INTERVAL` in `config.py`.
 4. Add it to the menu in `web/index.html` and to `HINTS` and `KINDS` in `web/app.js`.
-5. Add a test in `tests/`.
+5. Add the new address to `PRIVACY.md` and to `ALLOWED_HOSTS` in `tests/test_privacy.py`, so users know who is contacted.
+6. Add a test in `tests/`.
